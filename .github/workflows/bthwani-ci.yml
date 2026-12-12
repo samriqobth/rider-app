@@ -57,8 +57,18 @@ jobs:
         run: corepack yarn@3.6.4 install --immutable
       - name: Prepare Android SDK
         run: |
-          test -n "$ANDROID_HOME"
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+          set -euo pipefail
+          test -n "${ANDROID_HOME:-}"
+          if test -d "$ANDROID_HOME/platforms/android-36" && test -d "$ANDROID_HOME/build-tools/36.0.0" && test -d "$ANDROID_HOME/ndk/27.1.12297006"; then
+            echo "Required Android SDK components already installed."
+            exit 0
+          fi
+          manager="$(command -v sdkmanager || true)"
+          if test -z "$manager"; then
+            manager="$(find "$ANDROID_HOME/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -n 1)"
+          fi
+          test -n "$manager" && test -x "$manager"
+          "$manager" --sdk_root="$ANDROID_HOME" --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
       - name: Build isolated Android debug APK
         working-directory: android
         run: |
