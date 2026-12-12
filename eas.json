@@ -1,0 +1,22 @@
+{
+  "cli": {
+    "requireCommit": true,
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "distribution": "internal",
+      "node": "22.22.0",
+      "yarn": "3.6.4",
+      "env": {
+        "APP_IDENTIFIER": "com.bthwani.rider.dev",
+        "FLEETBASE_HOST": "http://127.0.0.1:18000"
+      },
+      "android": {
+        "gradleCommand": ":app:assembleDebug",
+        "withoutCredentials": true,
+        "ndk": "27.1.12297006"
+      }
+    }
+  }
+}
