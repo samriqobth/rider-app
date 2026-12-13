@@ -1,6 +1,11 @@
 {
     "name": "@fleetbase/passenger-app",
     "version": "0.1.8",
+    "fleetbase": {
+        "requires": {
+            "fleetbase": "0.8.2"
+        }
+    },
     "private": true,
     "license": "AGPL-3.0-or-later",
     "scripts": {
