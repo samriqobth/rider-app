@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { createFleetbaseService } from '../src/services/fleetbase';
 import { clearSession, readSession } from '../src/services/session';
 
@@ -475,4 +476,18 @@ test('without a push app key the token is registered for the install-wide push s
     const { service, sent } = await signedIn({ 'POST customers/register-device': () => [200, { status: 'ok' }] });
     await service.registerDevice({ token: 'fcm-token', platform: 'android' });
     expect(sent[sent.length - 1].body).toEqual({ token: 'fcm-token', platform: 'android' });
+});
+
+
+test.each(['http://127.0.0.1:18000', 'http://10.0.2.2:18000'])('Android preserves the explicitly configured API host %s', async (host) => {
+    const platform = Platform.OS;
+    Object.defineProperty(Platform, 'OS', { configurable: true, value: 'android' });
+    try {
+        const sent = respondWith({});
+        await createFleetbaseService({ host, key: 'flb_test_fixture' }).requestCode('+15550190301').catch(() => {});
+        expect(sent).toHaveLength(1);
+        expect(sent[0].url).toBe(host + '/v1/customers/request-code');
+    } finally {
+        Object.defineProperty(Platform, 'OS', { configurable: true, value: platform });
+    }
 });
