@@ -1548,7 +1548,7 @@ __metadata:
     "@babel/plugin-transform-dynamic-import": ^8.0.1
     "@babel/preset-env": ^7.25.3
     "@babel/runtime": ^7.25.0
-    "@fleetbase/sdk": 2.1.1
+    "@fleetbase/sdk": "https://github.com/samriqobth/fleetbase-js/releases/download/v2.1.1/fleetbase-sdk-2.1.1.tgz"
     "@react-native-async-storage/async-storage": ^2.2.0
     "@react-native-community/cli": 20.2.0
     "@react-native-community/cli-platform-android": 20.2.0
@@ -1595,9 +1595,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fleetbase/sdk@npm:2.1.1":
+"@fleetbase/sdk@https://github.com/samriqobth/fleetbase-js/releases/download/v2.1.1/fleetbase-sdk-2.1.1.tgz":
   version: 2.1.1
-  resolution: "@fleetbase/sdk@npm:2.1.1"
+  resolution: "@fleetbase/sdk@https://github.com/samriqobth/fleetbase-js/releases/download/v2.1.1/fleetbase-sdk-2.1.1.tgz"
   checksum: 7c7558c5ac84a50c7c22b7dd00200f33dc9f20d531379bd3e15090fc31f0bef0cf1fefd6cf195c724d6f5e24ac5c316a305318a6632e080e0c47be914b71dacf
   languageName: node
   linkType: hard
