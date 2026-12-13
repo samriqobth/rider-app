@@ -67,7 +67,7 @@ It runs on iOS, Android and the web, from one React Native codebase.
 - [Branding and custom screens](#branding-and-custom-screens)
 - [How it's built](#how-its-built)
 - [Development](#development)
-- [Branches, commits and releases](#branches-commits-and-releases)
+- [Development changes](#development-changes)
 - [License](#license)
 
 ## What it does
@@ -300,27 +300,11 @@ Screens only talk to the `RideService` interface in `src/services/types.ts`. `fl
 | `yarn test` | Jest. |
 | `yarn web:build` | A production web build. |
 
-CI runs all four on every pull request to `main`, then builds an Android debug APK and an iOS simulator app. Once the repository is public, a dependency review also fails a pull request that adds a dependency with a high-severity advisory.
+CI verifies these checks on pull requests to main. Native development builds follow the central mobile procedure; a skipped native build is not proof of native acceptance.
 
-## Branches, commits and releases
+## Development changes
 
-This follows the same conventions as the other Fleetbase repositories.
-
-- **`main`** is the released code. Nothing is pushed to it directly.
-- **Feature branches** are named `feat/…`, `fix/…`, `docs/…` and so on, and are merged into the open release branch, or into `main` when there isn't one.
-- **Release branches** are named `release/v<version>`, for example `release/v0.1.0`. While one is open, new work goes there.
-- **Commits** follow [Conventional Commits](https://www.conventionalcommits.org): `feat(rides): …`, `fix(booking): …`, `docs(readme): …`.
-- **Versions** follow [semver](https://semver.org), starting at 0.x while the app is in early development.
-
-**To release:**
-
-1. On the release branch, set `version` in `package.json` to the release version.
-2. Rewrite `RELEASE.md` for this release. Its first line must name the version (`> v0.1.0 ~ "Title"`), and the template's `RELEASE_NOTES_PLACEHOLDER` markers must be gone.
-3. Open a pull request from `release/v<version>` to `main`, and merge it.
-
-Merging runs `release.yml`, which checks that the branch name, `package.json` and `RELEASE.md` agree, then pushes the `v<version>` tag. The tag runs `create-release.yml`, which publishes the GitHub Release with `RELEASE.md` as its notes. If the tag step fails after a merge, run **Release Tag** by hand from the Actions tab with the version.
-
-Store builds aren't made here. Operators publish their branded app through [AppHelm](https://apphelm.fleetbase.io/passenger?utm_source=github&utm_medium=readme&utm_campaign=launch&utm_content=passenger-app), or build it themselves.
+Use the owning development branch, reviewable commits and the existing verification workflow; follow [central engineering guidance](https://github.com/samriqobth/platform/blob/main/AGENTS.md). Ordinary edits do not require tags, store builds or publishing.
 
 ## License
 
