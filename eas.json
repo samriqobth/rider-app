@@ -22,8 +22,7 @@
         "scheme": "PassengerApp",
         "buildConfiguration": "Debug",
         "simulator": true
-      },
-      "corepack": true
+      }
     },
     "preview": {
       "environment": "preview",
@@ -40,8 +39,7 @@
         "scheme": "PassengerApp",
         "buildConfiguration": "Release",
         "simulator": true
-      },
-      "corepack": true
+      }
     },
     "production": {
       "environment": "production",
@@ -57,8 +55,7 @@
       "ios": {
         "scheme": "PassengerApp",
         "buildConfiguration": "Release"
-      },
-      "corepack": true
+      }
     }
   }
 }
