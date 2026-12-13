@@ -12,10 +12,19 @@ if (!host || (profile !== 'development' && new URL(host).protocol !== 'https:'))
     throw new Error('Configure FLEETBASE_HOST for this EAS environment');
 }
 
-if (platform === 'android' && process.env.GOOGLE_SERVICES_JSON) {
+if (platform === 'android') {
+    if (!process.env.GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY === 'offline-placeholder') {
+        throw new Error('Set GOOGLE_MAPS_API_KEY for this Android EAS environment');
+    }
     const file = process.env.GOOGLE_SERVICES_JSON;
-    if (!file || !JSON.parse(fs.readFileSync(file, 'utf8')).client.some(client => client.client_info?.android_client_info?.package_name === id)) {
+    const config = file && JSON.parse(fs.readFileSync(file, 'utf8'));
+    const project = config?.project_info;
+    const client = config?.client?.find(entry => entry.client_info?.android_client_info?.package_name === id);
+    if (!project?.project_id || !project.project_number || !client?.client_info?.mobilesdk_app_id || !client.api_key?.some(key => key.current_key && key.current_key !== 'offline-placeholder')) {
         throw new Error('Provide a GOOGLE_SERVICES_JSON file matching APP_IDENTIFIER');
+    }
+    if (project.project_id === 'bthwani-offline' || (profile === 'development' && project.project_id !== 'bthwani-dev')) {
+        throw new Error('Firebase project does not match the EAS environment');
     }
     fs.copyFileSync(file, 'android/app/google-services.json', fs.constants.COPYFILE_EXCL);
 }
