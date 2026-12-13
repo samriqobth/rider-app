@@ -195,10 +195,8 @@ const toTrip = (order: OrderResource, quote?: QuoteResource): Trip | undefined =
 const placeParam = ({ id, location }: Place): string | Coordinate => (id.startsWith('place_') ? id : location);
 
 const reachableHost = (host: string) => {
-    // An Android emulator reaches the machine it runs on through this address.
-    if (Platform.OS === 'android') {
-        return host.replace(/\/\/(localhost|127\.0\.0\.1)/, '//10.0.2.2');
-    }
+    // The configured host is authoritative on native devices. A physical device
+    // using ADB reverse needs loopback; an emulator can explicitly use 10.0.2.2.
     // `yarn web` proxies the API (webpack.config.js), because the API blocks other origins.
     return Platform.OS === 'web' && __DEV__ ? (globalThis as unknown as { location: { origin: string } }).location.origin : host;
 };
