@@ -8,9 +8,14 @@ if (!build || id !== build.env.APP_IDENTIFIER || !['android', 'ios'].includes(pl
 if (profile === 'production' && process.env.CONFIRMED_STORE_ID !== id) {
     throw new Error('Verify the existing store identity before enabling production builds');
 }
-if (!host || (profile !== 'development' && new URL(host).protocol !== 'https:')) {
+let apiUrl;
+try { apiUrl = new URL(host); } catch (_) { /* reported below */ }
+if (!apiUrl || !['http:', 'https:'].includes(apiUrl.protocol) || apiUrl.username || apiUrl.password || apiUrl.search || apiUrl.hash || (profile !== 'development' && apiUrl.protocol !== 'https:')) {
     throw new Error('Configure FLEETBASE_HOST for this EAS environment');
 }
+const configured = (key) => Boolean(process.env[key]?.trim()) && !/^(offline|ci|test)?[-_]?placeholder$/i.test(process.env[key].trim());
+
+if (!configured('FLEETBASE_API_KEY')) throw new Error('Configure FLEETBASE_API_KEY for this Rider environment');
 
 if (platform === 'android') {
     if (!process.env.GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY === 'offline-placeholder') {
