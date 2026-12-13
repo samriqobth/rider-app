@@ -1,4 +1,11 @@
 {
     "name": "PassengerApp",
-    "displayName": "Passenger"
+    "displayName": "Passenger",
+    "owner": "sambasam",
+    "slug": "passengerapp",
+    "extra": {
+        "eas": {
+            "projectId": "b8c50d34-c1d2-4ea3-8c8f-bd33b0d5cdc1"
+        }
+    }
 }

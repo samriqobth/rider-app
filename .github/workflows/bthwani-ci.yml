@@ -34,6 +34,8 @@ jobs:
       - name: Unit tests
         run: corepack yarn@3.6.4 run test --ci --runInBand --no-watchman
   build-rider-debug:
+    # Retained for rollback while native builds move to EAS Remote.
+    if: ${{ false }}
     needs: verify-rider
     runs-on: ubuntu-24.04
     timeout-minutes: 45
